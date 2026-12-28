@@ -1,0 +1,39 @@
+# Local configuration and private material
+.env
+.env.*
+.npmrc
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.crt
+secrets/
+private/
+credentials*.json
+# Customer records, exports and backups
+*.sqlite*
+*.db*
+*.sql
+*.bak
+*.csv
+*.xlsx
+*.pdf
+*.zip
+*.log
+backups/
+exports/
+BanglaDesk-*.json
+# Tooling and generated files
+node_modules/
+coverage/
+dist/
+.vscode/
+.DS_Store
+Thumbs.db
+src/*.js
+server.cjs
+backup.cjs
+BanglaDesk.html
+GitHub-Ready/
+

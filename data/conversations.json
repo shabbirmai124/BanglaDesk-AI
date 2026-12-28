@@ -1,0 +1,1302 @@
+[
+  {
+    "scenario": 1,
+    "group": "BN→BN",
+    "messages": [
+      "২টা লাল খাতা দিন",
+      "না ১টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 1,
+    "group": "BN→Latin",
+    "messages": [
+      "২টা লাল খাতা দিন",
+      "na 1ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 1,
+    "group": "Latin→BN",
+    "messages": [
+      "2ta lal khata din",
+      "না ১টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 1,
+    "group": "Latin→Latin",
+    "messages": [
+      "2ta lal khata din",
+      "na 1ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 2,
+    "group": "BN→BN",
+    "messages": [
+      "৩টা নীল কলম দিন",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 2,
+    "group": "BN→Latin",
+    "messages": [
+      "৩টা নীল কলম দিন",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 2,
+    "group": "Latin→BN",
+    "messages": [
+      "3ta neel kolom din",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 2,
+    "group": "Latin→Latin",
+    "messages": [
+      "3ta neel kolom din",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 3,
+    "group": "BN→BN",
+    "messages": [
+      "৪টা কালো পেন্সিল দিন",
+      "৩টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 3,
+    "group": "BN→Latin",
+    "messages": [
+      "৪টা কালো পেন্সিল দিন",
+      "3ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 3,
+    "group": "Latin→BN",
+    "messages": [
+      "4ta kalo pencil din",
+      "৩টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 3,
+    "group": "Latin→Latin",
+    "messages": [
+      "4ta kalo pencil din",
+      "3ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 4,
+    "group": "BN→BN",
+    "messages": [
+      "৫টা সাদা ব্যাগ দিন",
+      "না ৪টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 4,
+    "group": "BN→Latin",
+    "messages": [
+      "৫টা সাদা ব্যাগ দিন",
+      "na 4ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 4,
+    "group": "Latin→BN",
+    "messages": [
+      "5ta sada bag din",
+      "না ৪টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 4,
+    "group": "Latin→Latin",
+    "messages": [
+      "5ta sada bag din",
+      "na 4ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 5,
+    "group": "BN→BN",
+    "messages": [
+      "৬টা সবুজ শার্ট দিন",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 5,
+    "group": "BN→Latin",
+    "messages": [
+      "৬টা সবুজ শার্ট দিন",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 5,
+    "group": "Latin→BN",
+    "messages": [
+      "6ta sobuj shirt din",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 5,
+    "group": "Latin→Latin",
+    "messages": [
+      "6ta sobuj shirt din",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 6,
+    "group": "BN→BN",
+    "messages": [
+      "৭টা লাল মগ দিন",
+      "না ৬টি দিন"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 6,
+    "group": "BN→Latin",
+    "messages": [
+      "৭টা লাল মগ দিন",
+      "na 6ta den"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 6,
+    "group": "Latin→BN",
+    "messages": [
+      "7ta lal mug din",
+      "না ৬টি দিন"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 6,
+    "group": "Latin→Latin",
+    "messages": [
+      "7ta lal mug din",
+      "na 6ta den"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 7,
+    "group": "BN→BN",
+    "messages": [
+      "৮টা নীল বোতল দিন",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 8
+    }
+  },
+  {
+    "scenario": 7,
+    "group": "BN→Latin",
+    "messages": [
+      "৮টা নীল বোতল দিন",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 8
+    }
+  },
+  {
+    "scenario": 7,
+    "group": "Latin→BN",
+    "messages": [
+      "8ta neel bottle din",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 8
+    }
+  },
+  {
+    "scenario": 7,
+    "group": "Latin→Latin",
+    "messages": [
+      "8ta neel bottle din",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 8
+    }
+  },
+  {
+    "scenario": 8,
+    "group": "BN→BN",
+    "messages": [
+      "২টা কালো ফাইল দিন",
+      "১টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 8,
+    "group": "BN→Latin",
+    "messages": [
+      "২টা কালো ফাইল দিন",
+      "1ta sada din"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 8,
+    "group": "Latin→BN",
+    "messages": [
+      "2ta kalo file din",
+      "১টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 8,
+    "group": "Latin→Latin",
+    "messages": [
+      "2ta kalo file din",
+      "1ta sada din"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 1
+    }
+  },
+  {
+    "scenario": 9,
+    "group": "BN→BN",
+    "messages": [
+      "৩টা সাদা ডায়েরি দিন",
+      "না ২টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 9,
+    "group": "BN→Latin",
+    "messages": [
+      "৩টা সাদা ডায়েরি দিন",
+      "na 2ta din within 3 days"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 9,
+    "group": "Latin→BN",
+    "messages": [
+      "3ta sada diary din",
+      "না ২টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 9,
+    "group": "Latin→Latin",
+    "messages": [
+      "3ta sada diary din",
+      "na 2ta din within 3 days"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 10,
+    "group": "BN→BN",
+    "messages": [
+      "৪টা সবুজ ক্যাপ দিন",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 10,
+    "group": "BN→Latin",
+    "messages": [
+      "৪টা সবুজ ক্যাপ দিন",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 10,
+    "group": "Latin→BN",
+    "messages": [
+      "4ta sobuj cap din",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 10,
+    "group": "Latin→Latin",
+    "messages": [
+      "4ta sobuj cap din",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 11,
+    "group": "BN→BN",
+    "messages": [
+      "৫টা লাল খাতা দিন",
+      "না ৪টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 11,
+    "group": "BN→Latin",
+    "messages": [
+      "৫টা লাল খাতা দিন",
+      "na 4ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 11,
+    "group": "Latin→BN",
+    "messages": [
+      "5ta lal khata din",
+      "না ৪টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 11,
+    "group": "Latin→Latin",
+    "messages": [
+      "5ta lal khata din",
+      "na 4ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 12,
+    "group": "BN→BN",
+    "messages": [
+      "৬টা নীল কলম দিন",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 12,
+    "group": "BN→Latin",
+    "messages": [
+      "৬টা নীল কলম দিন",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 12,
+    "group": "Latin→BN",
+    "messages": [
+      "6ta neel kolom din",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 12,
+    "group": "Latin→Latin",
+    "messages": [
+      "6ta neel kolom din",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 13,
+    "group": "BN→BN",
+    "messages": [
+      "৭টা কালো পেন্সিল দিন",
+      "৬টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 13,
+    "group": "BN→Latin",
+    "messages": [
+      "৭টা কালো পেন্সিল দিন",
+      "6ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 13,
+    "group": "Latin→BN",
+    "messages": [
+      "7ta kalo pencil din",
+      "৬টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 13,
+    "group": "Latin→Latin",
+    "messages": [
+      "7ta kalo pencil din",
+      "6ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 6
+    }
+  },
+  {
+    "scenario": 14,
+    "group": "BN→BN",
+    "messages": [
+      "৮টা সাদা ব্যাগ দিন",
+      "না ৭টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 14,
+    "group": "BN→Latin",
+    "messages": [
+      "৮টা সাদা ব্যাগ দিন",
+      "na 7ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 14,
+    "group": "Latin→BN",
+    "messages": [
+      "8ta sada bag din",
+      "না ৭টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 14,
+    "group": "Latin→Latin",
+    "messages": [
+      "8ta sada bag din",
+      "na 7ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 15,
+    "group": "BN→BN",
+    "messages": [
+      "২টা সবুজ শার্ট দিন",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 15,
+    "group": "BN→Latin",
+    "messages": [
+      "২টা সবুজ শার্ট দিন",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 15,
+    "group": "Latin→BN",
+    "messages": [
+      "2ta sobuj shirt din",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 15,
+    "group": "Latin→Latin",
+    "messages": [
+      "2ta sobuj shirt din",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 16,
+    "group": "BN→BN",
+    "messages": [
+      "৩টা লাল মগ দিন",
+      "না ২টি দিন"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 16,
+    "group": "BN→Latin",
+    "messages": [
+      "৩টা লাল মগ দিন",
+      "na 2ta den"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 16,
+    "group": "Latin→BN",
+    "messages": [
+      "3ta lal mug din",
+      "না ২টি দিন"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 16,
+    "group": "Latin→Latin",
+    "messages": [
+      "3ta lal mug din",
+      "na 2ta den"
+    ],
+    "expected": {
+      "p": 5,
+      "c": 0,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 17,
+    "group": "BN→BN",
+    "messages": [
+      "৪টা নীল বোতল দিন",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 17,
+    "group": "BN→Latin",
+    "messages": [
+      "৪টা নীল বোতল দিন",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 17,
+    "group": "Latin→BN",
+    "messages": [
+      "4ta neel bottle din",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 17,
+    "group": "Latin→Latin",
+    "messages": [
+      "4ta neel bottle din",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 6,
+      "c": 2,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 18,
+    "group": "BN→BN",
+    "messages": [
+      "৫টা কালো ফাইল দিন",
+      "৪টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 18,
+    "group": "BN→Latin",
+    "messages": [
+      "৫টা কালো ফাইল দিন",
+      "4ta sada din"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 18,
+    "group": "Latin→BN",
+    "messages": [
+      "5ta kalo file din",
+      "৪টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 18,
+    "group": "Latin→Latin",
+    "messages": [
+      "5ta kalo file din",
+      "4ta sada din"
+    ],
+    "expected": {
+      "p": 7,
+      "c": 3,
+      "q": 4
+    }
+  },
+  {
+    "scenario": 19,
+    "group": "BN→BN",
+    "messages": [
+      "৬টা সাদা ডায়েরি দিন",
+      "না ৫টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 19,
+    "group": "BN→Latin",
+    "messages": [
+      "৬টা সাদা ডায়েরি দিন",
+      "na 5ta din within 3 days"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 19,
+    "group": "Latin→BN",
+    "messages": [
+      "6ta sada diary din",
+      "না ৫টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 19,
+    "group": "Latin→Latin",
+    "messages": [
+      "6ta sada diary din",
+      "na 5ta din within 3 days"
+    ],
+    "expected": {
+      "p": 8,
+      "c": 3,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 20,
+    "group": "BN→BN",
+    "messages": [
+      "৭টা সবুজ ক্যাপ দিন",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 20,
+    "group": "BN→Latin",
+    "messages": [
+      "৭টা সবুজ ক্যাপ দিন",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 20,
+    "group": "Latin→BN",
+    "messages": [
+      "7ta sobuj cap din",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 20,
+    "group": "Latin→Latin",
+    "messages": [
+      "7ta sobuj cap din",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 9,
+      "c": 4,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 21,
+    "group": "BN→BN",
+    "messages": [
+      "৮টা লাল খাতা দিন",
+      "না ৭টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 21,
+    "group": "BN→Latin",
+    "messages": [
+      "৮টা লাল খাতা দিন",
+      "na 7ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 21,
+    "group": "Latin→BN",
+    "messages": [
+      "8ta lal khata din",
+      "না ৭টি দিন"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 21,
+    "group": "Latin→Latin",
+    "messages": [
+      "8ta lal khata din",
+      "na 7ta den"
+    ],
+    "expected": {
+      "p": 0,
+      "c": 0,
+      "q": 7
+    }
+  },
+  {
+    "scenario": 22,
+    "group": "BN→BN",
+    "messages": [
+      "২টা নীল কলম দিন",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 22,
+    "group": "BN→Latin",
+    "messages": [
+      "২টা নীল কলম দিন",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 22,
+    "group": "Latin→BN",
+    "messages": [
+      "2ta neel kolom din",
+      "কালো হবে"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 22,
+    "group": "Latin→Latin",
+    "messages": [
+      "2ta neel kolom din",
+      "kalo hobe"
+    ],
+    "expected": {
+      "p": 1,
+      "c": 2,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 23,
+    "group": "BN→BN",
+    "messages": [
+      "৩টা কালো পেন্সিল দিন",
+      "২টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 23,
+    "group": "BN→Latin",
+    "messages": [
+      "৩টা কালো পেন্সিল দিন",
+      "2ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 23,
+    "group": "Latin→BN",
+    "messages": [
+      "3ta kalo pencil din",
+      "২টা সাদা দিন"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 23,
+    "group": "Latin→Latin",
+    "messages": [
+      "3ta kalo pencil din",
+      "2ta sada din"
+    ],
+    "expected": {
+      "p": 2,
+      "c": 3,
+      "q": 2
+    }
+  },
+  {
+    "scenario": 24,
+    "group": "BN→BN",
+    "messages": [
+      "৪টা সাদা ব্যাগ দিন",
+      "না ৩টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 24,
+    "group": "BN→Latin",
+    "messages": [
+      "৪টা সাদা ব্যাগ দিন",
+      "na 3ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 24,
+    "group": "Latin→BN",
+    "messages": [
+      "4ta sada bag din",
+      "না ৩টা দিন ৩ দিনের মধ্যে"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 24,
+    "group": "Latin→Latin",
+    "messages": [
+      "4ta sada bag din",
+      "na 3ta din within 3 days"
+    ],
+    "expected": {
+      "p": 3,
+      "c": 3,
+      "q": 3
+    }
+  },
+  {
+    "scenario": 25,
+    "group": "BN→BN",
+    "messages": [
+      "৫টা সবুজ শার্ট দিন",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 25,
+    "group": "BN→Latin",
+    "messages": [
+      "৫টা সবুজ শার্ট দিন",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 25,
+    "group": "Latin→BN",
+    "messages": [
+      "5ta sobuj shirt din",
+      "দাম কত"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 5
+    }
+  },
+  {
+    "scenario": 25,
+    "group": "Latin→Latin",
+    "messages": [
+      "5ta sobuj shirt din",
+      "dam koto"
+    ],
+    "expected": {
+      "p": 4,
+      "c": 4,
+      "q": 5
+    }
+  }
+]

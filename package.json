@@ -1,0 +1,14 @@
+{
+  "name":"bangladesk-ai",
+  "version":"3.0.0",
+  "private":true,
+  "engines":{"node":">=24"},
+  "scripts":{
+    "build":"node build.cjs",
+    "typecheck":"tsc --project tsconfig.json",
+    "start":"node build.cjs && node server.cjs",
+    "test":"node build.cjs && node --test && node tests/replay.cjs",
+    "verify":"npm run typecheck && npm test"
+  },
+  "devDependencies":{"typescript":"6.0.3"}
+}

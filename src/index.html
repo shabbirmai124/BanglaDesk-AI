@@ -1,0 +1,58 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src /*HASHES*/; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"><title>BanglaDesk AI • বিক্রয় ডেস্ক</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192338;font:16px/1.55 "Nirmala UI",Arial,sans-serif}header,nav,.row,.brand,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:17px 4%;background:white;border-bottom:1px solid #e1e6ef;justify-content:space-between}.brand{font:bold 22px Arial;letter-spacing:-.8px;gap:6px}.brand b{color:#5344da}.mark{background:#5545dd;color:white;border-radius:13px 13px 13px 3px;padding:8px 12px;margin-right:5px}button,input,select{font:inherit;color:inherit;padding:10px 14px;background:white;border:1px solid #dbe0ea;border-radius:10px;min-width:0}input,select{width:100%}button{cursor:pointer;font-weight:600}button:hover:not(:disabled),button.active{background:#eeecff;color:#4938c9;border-color:#d3ceff}button:disabled{opacity:.5;cursor:default}nav button,.plain{border:0;background:transparent}.primary{background:#5545db;color:white;border-color:transparent}.row{justify-content:space-between}.muted,small,label{color:#596782;font-size:14px}main{width:92%;max-width:1460px;margin:28px auto}h1,h2,h3,p{margin:0}h1{font-size:28px}h2{font-size:19px}h3{font-size:16px}.grid{display:grid;grid-template-columns:22% minmax(0,1fr) 29%;gap:16px;margin-top:22px}.panel{background:white;border-radius:18px;border:1px solid #e2e6ee;box-shadow:0 4px 14px #22345b05;padding:22px;min-width:0;overflow-wrap:anywhere}.tag{border-radius:30px;font-size:13px;padding:5px 11px;color:#08765f;background:#def7ed}.pending{color:#905315;background:#fff3d9}.danger{color:#ae3244}.contact{width:100%;text-align:left;border:0;display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px}.avatar{border-radius:50%;background:#dce9ff;color:#2b5496;padding:8px;min-width:39px;text-align:center}.list{overflow:auto;max-height:490px}.chat{display:flex;flex-direction:column;padding:0;overflow:hidden}.chat>.row,.composer{padding:18px 20px}.log{background:#f8f9fd;flex:1;min-height:260px;max-height:53vh;overflow:auto;padding:20px;border-block:1px solid #e7eaf2}.bubble{background:white;border:1px solid #e3e7f0;padding:11px 15px;border-radius:3px 15px 15px;width:fit-content;max-width:90%;white-space:pre-wrap}.reply{margin:9px 0 23px auto;background:#eceaff;color:#4237a5;padding:10px 14px;border-radius:14px 3px 14px 14px;width:fit-content;max-width:92%;font-size:14px}.tools{flex-wrap:nowrap}.tools input{flex:1}.tools button{white-space:nowrap}.full{width:100%;margin-top:12px}label{display:block;margin:14px 0 5px}hr{border:0;border-top:1px solid #e5e8ef;margin:18px 0}.total{font:bold 28px Arial;color:#4f41c9}.note{padding:12px;background:#f4f6fb;border-radius:10px;margin:16px 0;font-size:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin-top:20px}.cards p,details{margin-top:12px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0 0;color:#475675}.empty{padding:45px 0;text-align:center}.login{max-width:420px;margin:12vh auto}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#192338;color:white;border-radius:10px;padding:12px 20px;z-index:5}#notice:empty{display:none}.small{padding:6px 10px;font-size:14px}button:focus-visible,input:focus,select:focus{outline:3px solid #aaa4fa}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 38%}.inbox{grid-column:1/-1}.list{display:flex;max-height:135px}.contact{min-width:165px;width:auto}nav{gap:2px}main{width:95%}}@media(max-width:720px){.grid{display:flex;flex-direction:column}.panel:not(.chat){padding:16px}header{padding:12px}nav{order:3;overflow:auto;flex-wrap:nowrap;width:100%}nav button{white-space:nowrap;padding:8px 10px}h1{font-size:23px}.log{max-height:340px}main{margin:18px auto}.chat>.row,.composer{padding:14px}.tools{gap:6px}.brand{font-size:20px}.row{gap:6px}}
+
+dialog{border:0;border-radius:18px;width:min(420px,94vw);color:inherit;padding:24px}
+dialog::backdrop{background:#101b3b70;backdrop-filter:blur(3px)}
+dialog input{display:block;margin-top:5px}
+.actions{margin:13px 0;gap:6px}.actions button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stats h2{color:#4e3bd0;font-size:24px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.cards article{align-self:start}.contact span{min-width:0;overflow-wrap:anywhere}
+#results article{border-top:3px solid #7966dc}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats h2{font-size:20px}.inbox{padding:12px}.list{max-height:108px}}
+@media print{body{background:white}header,main,#notice,dialog{display:none!important}#invoice{display:block;padding:24px;overflow-wrap:anywhere}}
+
+.history{overflow:auto;margin-top:18px}table{width:100%;white-space:nowrap;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #e4e7f1}th{background:#f4f5fd}
+#mode{max-width:100%;overflow-wrap:anywhere}.login{border-top:4px solid #5545db}
+@media(min-width:1051px) and (max-height:800px){main{margin:14px auto}.grid{margin-top:12px}.panel:not(.chat){padding:16px}.note{margin:8px 0;padding:8px}.panel label{margin:8px 0 3px}.full{margin-top:8px}.actions{margin:8px 0}.panel hr{margin:10px 0}.log{max-height:51vh}}
+@media(max-width:500px){.row h2{font-size:17px}#mode small{display:block}#mode{font-size:12px}header{gap:8px}.stats{gap:8px}.stats .panel{padding:12px}main{width:94%}}
+/* Shop workbench */
+:root{--ink:#132d38;--accent:#006956;--soft:#def3ea;--muted:#506674;--line:#d8e3e7}
+body{background:#eff4f6;color:var(--ink);font:16px/1.58 "Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif}
+header{background:#102e3d;border:0;color:#fff;padding:14px 3%;gap:14px}
+.brand{font:700 21px/1.2 "Segoe UI",sans-serif;letter-spacing:-.6px}
+.brand b{color:#77e4c2}.mark{background:#a3f1d3;color:#103742;font:700 22px/1.2 "Nirmala UI",sans-serif;padding:7px 12px}
+nav{gap:5px}nav button,header button.small{color:#e3edf2;background:transparent;border:0;padding:9px 13px}
+#mode small{color:#c9d9df}nav button.active,nav button:hover:not(:disabled){color:white;background:#285367;box-shadow:inset 0 -3px #69dfbf}
+header .tag{background:#234b52;color:#b2f6dd}
+main{width:94%;margin:24px auto}.grid{grid-template-columns:minmax(200px,21%) minmax(0,1fr) minmax(315px,29%);gap:18px}
+h1{font-size:27px;line-height:1.45}h2{font-size:18px;line-height:1.5}
+.panel{border-radius:15px;border-color:var(--line);box-shadow:0 3px 10px #102d3905}
+small,label,.muted{color:var(--muted);font-size:14px}
+button,input,select{border-radius:9px;border-color:#cddbe1;padding:9px 12px}
+button{transition:background .15s,color .15s}
+button:hover:not(:disabled),button.active{color:#075749;background:#e1f6ef;border-color:#aed9cc}
+.primary,.primary:disabled{background:var(--accent);color:white;border:1px solid var(--accent)}
+.primary:hover:not(:disabled){background:#004f43;color:white;border-color:#004f43}
+button:disabled{opacity:.65;cursor:not-allowed}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid #46b899;outline-offset:2px}
+.find{margin:14px 0 5px;font-size:14px;background:#f7fafb}.contact[hidden]{display:none}.contact{padding:12px 9px;gap:10px}.contact.active{box-shadow:inset 3px 0 var(--accent)}
+.avatar{background:#d9e8f3;color:#244969}.active .avatar{background:#006956;color:white}
+.log{background:#f6f9fa;min-height:295px}.bubble{box-shadow:0 2px 6px #0c324005}.reply{background:#dcf3ea;color:#133f38;font-size:15px}.reply b{font:600 13px "Segoe UI",sans-serif;color:#006453}
+.empty{padding:42px 5%}.empty h2{margin:14px 0 4px}.empty button{max-width:330px;font-weight:500;color:var(--accent)}
+.note{background:#eff5f6;color:#344f5c}.tag{color:#0c6249;background:#dcf4e9}.tag.pending{background:#fff1d7;color:#814300}
+.total,.stats h2{color:var(--accent);font-family:"Nirmala UI","Segoe UI",sans-serif}
+#results article,.login{border-top-color:var(--accent)}
+#notice{background:#103643;color:white;bottom:12px}
+.checkout label{font-weight:600}.checkout .actions button{min-height:40px}
+@media(max-width:1110px){.grid{grid-template-columns:minmax(0,1fr) minmax(308px,38%)}.inbox{grid-column:1/-1;display:grid;align-items:center;grid-template-columns:minmax(150px,24%) minmax(0,1fr);column-gap:16px}.list{grid-column:2;grid-row:1/3;display:flex;overflow:auto}.find{margin:4px 0}.contact{margin:0 6px 0 0;min-width:155px;width:auto}.inbox.panel{padding:12px 16px}nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
+@media(max-width:720px){main{margin:16px auto}.grid{display:flex;gap:12px}.inbox{display:block}.find{margin:8px 0}.list{padding-bottom:4px}.contact{padding:7px;min-width:140px}.log{padding:15px;min-height:260px}.empty{padding:24px 0}h1{font-size:23px}header{padding:12px 3%;gap:8px}.brand{font-size:19px}.tools{gap:6px}.composer input{font-size:16px}.panel{overflow-wrap:anywhere}.stats h2{font-size:20px}}
+@media print{body{background:white}header,main,#notice,dialog{display:none!important}}
+
+nav button,.avatar{flex-shrink:0}.avatar{min-width:38px!important;aspect-ratio:1;display:grid;place-items:center}.contact span:last-child{min-width:0} @media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}nav button{font-size:14px;white-space:normal;padding:8px 2px;line-height:1.4;min-height:40px}header .brand{font-size:18px}#mode small{font-size:12px}}.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.overview h2{margin-bottom:16px}.overview .row{margin:9px 0}.overview progress{accent-color:var(--accent);height:12px;width:100%}.period{justify-content:flex-start;align-items:flex-end}.period label{margin:12px 0 0}.period input{margin-top:4px}@media(max-width:720px){.overview{grid-template-columns:1fr}.period label{width:48%}.period button{flex:1}nav{grid-template-columns:repeat(3,1fr)}}</style>
+<header><div class="brand"><span class="mark">ব</span>BanglaDesk <b>AI</b></div><nav id="nav" aria-label="প্রধান মেনু"></nav><div id="mode"></div></header><main id="app"></main><div id="notice" role="status"></div>
+<script>/*ENGINE*/</script><script>/*UI*/</script></html>
+
