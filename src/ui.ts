@@ -203,7 +203,7 @@ function renderPage() {
     .join('')
   $('mode').innerHTML = online
     ? '<button class="small" data-action="logout">লগআউট</button>'
-    : '<span class="tag">● অফলাইন</span>'
+    : ''
   if (online)
     $('mode').insertAdjacentHTML(
       'afterbegin',

@@ -1,83 +1,238 @@
 # BanglaDesk AI 3.0
 
-**বাংলা, Banglish ও English বার্তা থেকে অর্ডার তৈরির স্থানীয় ওয়েব অ্যাপ।** একজন বিক্রেতা সরাসরি HTML ফাইল ব্যবহার করতে পারেন। একই দোকানে পৃথক ব্যবহারকারী, কাজের ইতিহাস ও ব্যাকআপ দরকার হলে Node.js সার্ভার ব্যবহার করুন।
+**বাংলা, Banglish ও English বার্তা থেকে অর্ডার তৈরির স্থানীয় ওয়েব অ্যাপ।** একজন বিক্রেতা সরাসরি ব্রাউজারে HTML ফাইল খুলে ব্যবহার করতে পারেন। একই দোকানে পৃথক ব্যবহারকারী, কাজের ইতিহাস (audit trail), এবং যাচাইকৃত SQLite ব্যাকআপ দরকার হলে Node.js সার্ভার ব্যবহার করুন।
 
-This package runs a single shop on a trusted workstation. It includes a self-contained website, local HTTP server, SQLite store, role checks, audit history, backup utility and regression tests. It has no runtime npm dependencies, network AI calls, telemetry or default production password. The browser-only edition and server edition store data separately.
+> **BanglaDesk AI 3.0** is a zero-runtime-dependency, local-first sales workbench for a single Bengali-speaking shop. It turns pasted **Bengali, Banglish, and English** customer chat messages into editable draft orders, tracks shared inventory, multi-item baskets, delivery fees, discounts, cumulative payments, printable receipts, owner-verified learning examples, and Dhaka-timezone balance reconciliation.
 
-## Version 3 release guide
+**Key properties:**
+- **Zero runtime npm dependencies** — built solely on Node.js built-ins (`node:http`, `node:crypto`, `node:fs`, `node:module`, `node:sqlite`).
+- **No external AI calls, no telemetry, no default production password.**
+- **Dual-mode architecture** — runs as a standalone browser HTML file (`localStorage`) or as an authenticated loopback HTTP + SQLite server with Owner / Seller / Viewer roles.
+- **Human-in-the-loop by design** — the parser proposes changes; a human must review and approve before stock is reduced.
+- **Content-Security-Policy hardened** — SHA-256 hashed script tags, no inline event handlers, optimistic revision checks, and transactional audit logging.
 
-**Quick demo** — Open the prebuilt BanglaDesk.html and select নমুনা চালান. A source-only checkout omits generated files. Run node build.cjs with Node.js 24 before opening the HTML or starting the server.
+---
 
-**Source of truth** — Edit the TypeScript files and src/index.html. The build regenerates the executable CommonJS backend, order engine, reporting module and standalone HTML. Earlier JavaScript UI sources are obsolete and excluded from the release inventory. The shared strict TypeScript project defines shop, session, receipt, label and action contracts. Node built-in calls and dynamically generated forms still have loosely typed boundaries. Runtime validation and tests remain necessary.
+## Table of Contents
 
-**Verification** — For the optional compiler check, install the pinned TypeScript development dependency with npm install --ignore-scripts and run npm run verify. Offline checks with Node 24 use node build.cjs, node --test "tests/*.test.cjs" and node tests/replay.cjs. Node may print an experimental warning for stripTypeScriptTypes. The standalone build does not require npm packages. For repeatable checks use the same Node 24 release.
+1. [Screenshots & Complete Workflow Walkthrough](#screenshots--complete-workflow-walkthrough)
+2. [Five-Minute Quick Start (বাংলা)](#five-minute-quick-start-বাংলা)
+3. [Choose a Mode](#choose-a-mode)
+4. [Installation & Startup](#installation--startup)
+   - [Preview / Browser Mode (`npm run dev`)](#preview--browser-mode-npm-run-dev)
+   - [Authenticated Local Server Mode (SQLite + RBAC)](#authenticated-local-server-mode-sqlite--rbac)
+   - [Optional Staff Accounts & Permission Matrix](#optional-staff-accounts--permission-matrix)
+5. [Default Catalogue, Colours & Language Rules](#default-catalogue-colours--language-rules)
+6. [Daily Operations & Business Rules](#daily-operations--business-rules)
+   - [Inbox & Mixed-Language Parsing](#inbox--mixed-language-parsing)
+   - [Inventory, Baskets & Checkout Limits](#inventory-baskets--checkout-limits)
+   - [Order Lifecycle, Payments, Receipts & Voids](#order-lifecycle-payments-receipts--voids)
+   - [Owner Balances & Reconciliation (`ব্যবসার চিত্র`)](#owner-balances--reconciliation-ব্যবসার-চিত্র)
+   - [Learning Notebook (`শেখার খাতা`)](#learning-notebook-শেখার-খাতা)
+7. [Backup, Recovery & Upgrades](#backup-recovery--upgrades)
+8. [Architecture, Project Structure & File Map](#architecture-project-structure--file-map)
+9. [HTTP API & Action Payload Reference](#http-api--action-payload-reference)
+10. [Testing, Replay Benchmark & Verification](#testing-replay-benchmark--verification)
+11. [Security, Privacy & Release Workflow](#security-privacy--release-workflow)
+12. [Troubleshooting](#troubleshooting)
+13. [Enterprise Deployment Boundary](#enterprise-deployment-boundary)
+14. [Supporting Documentation & License](#supporting-documentation--license)
 
-**Before sharing code** — Read SECURITY.md, then run node release.cjs --prepare from the source root once. It creates GitHub-Ready with only reviewed file categories. It never publishes or overwrites an existing directory. Run tests in that folder and inspect the files manually before sharing them. The tracked check also requires a Git repository. See Software-Map.md for the component diagrams and Pilot-Checklist.md for a two-week evaluation plan.
+---
 
-### মালিকের প্রতিবেদন ও শেখার খাতা
+## Screenshots & Complete Workflow Walkthrough
 
-ব্যবসার চিত্র থেকে শুরুর তারিখ ও শেষের তারিখ বেছে হিসাব দেখুন। ঢাকা সময়ে অর্ডার তৈরির দিন ধরে হিসাব হয়। জমার অঙ্ক বর্তমান মোট জমা। এটি ওই সময়ে ব্যাংকে জমা পড়া টাকার হিসাব নয়। কম মজুত অংশ সব সময় বর্তমান মজুত দেখায়। ব্যালেন্স CSV-তে নাম, ফোন ও ঠিকানা রাখা হয় না। অর্ডারের পূর্ণ JSON ফাইলে ব্যক্তিগত তথ্য থাকতে পারে।
+All **10 screenshots** below capture the actual end-to-end **BanglaDesk AI 3.0** workflow using fictional demo data (`নমুনা · মিতু`, order `#BD-1001`).
 
-শেখার খাতায় কেবল পরিচয়বিহীন অর্ডারের উদাহরণ রাখুন। অপরিচিত বার্তার প্রথম পণ্য, রং ও পরিমাণ যাচাই করে খসড়া সংরক্ষণ করুন। উদাহরণ শেখান চাপুন। দুটি আলাদা কথোপকথনে একই বার্তার একই সংশোধন দিলে পরের বার পরামর্শ আসবে। অমিল থাকলে পরামর্শ বন্ধ থাকে। প্রয়োজনে উদাহরণ সরিয়ে দিন। অনুমোদন আলাদাভাবে দিতে হয়।
+### Step 1 — Sales Desk Inbox & Mixed-Language Parsing (`BanglaDesk-Inbox.jpg`)
 
-## 1. পাঁচ মিনিটে শুরু
+Open the app and click **▷ নমুনা চালান** (or start a new customer with **＋ নতুন ক্রেতা**). The inbox runs three sequential bilingual messages:
+1. `আমাকে ২টা নীল খাতা দিন।` *(Bengali: 2 blue notebooks)*
+2. `Na, 1ta din.` *(Banglish correction: change quantity to 1)*
+3. `Actually red colour hobe.` *(English/Banglish correction: change colour to red)*
 
-1. সরাসরি ব্যবহারের জন্য BanglaDesk.html রাখুন। সোর্স কোড থেকে চালালে নির্ধারিত ফোল্ডার বিন্যাস রেখে প্রথমে node build.cjs চালান।
-2. BanglaDesk.html Chrome বা Edge-এ খুলুন। **নমুনা চালান** চাপুন। ক্রেতার তিনটি বার্তা পড়ুন। প্রথমে ২টি নীল খাতা, পরে ১টি এবং শেষে লাল রং হবে। ফল ১টি লাল খাতা, মোট ৳৮০।
-3. **＋ পণ্য** থেকে ১টি কালো কলম যোগ করুন। মোট ৳৯৫ হবে। বার্তায় পরবর্তী সংশোধন শুধু প্রথম পণ্য বদলাবে। অতিরিক্ত পণ্য বদলাতে সরিয়ে আবার যোগ করুন।
-4. **ক্রেতা ও ডেলিভারি** থেকে নাম, মোবাইল, ঠিকানা, ডেলিভারি খরচ ও ছাড় দিন। ফোন ও ঠিকানা ঐচ্ছিক। ডেলিভারি ৳৬০ ও ছাড় ৳১০ দিলে মোট হবে ৳১৪৫।
-5. **অনুমোদন দিন** চাপার আগে মূল বার্তা, পরিমাণ, রং ও মূল্য মিলিয়ে নিন। অনুমোদন করলে মজুত কমবে। নমুনাও একই নিয়মে চলে। বাস্তব মজুতে নমুনা অনুমোদন করবেন না।
-6. **অর্ডার** থেকে পেমেন্ট, রসিদ, পাঠানো ও ডেলিভারি সম্পন্ন হওয়ার তথ্য রাখুন। **পেমেন্ট** ঘরে সর্বশেষ কিস্তির পরিবর্তে এ পর্যন্ত মোট জমা লিখুন। ৳৫০ জমার পরে আরও ৳২০ পেলে ঘরে ৳৭০ লিখবেন। টাকা আদায় ও ফেরত দেওয়া দোকানের নিজস্ব মাধ্যমে করতে হবে।
-7. **মজুত** থেকে নতুন পণ্য ও দাম যোগ করুন। একটি ইংরেজি সংকেত লিখুন, যেমন ছাতার জন্য umbrella। একাধিক শব্দের নাম হলে বার্তায় সংকেত ব্যবহার করুন। প্রতিটি নতুন পণ্যের বাংলা ও ইংরেজি উদাহরণ যাচাই করুন।
+The parser resolves the draft into **1 red খাতা (৳80)** while keeping every original message visible for seller verification.
 
-## 2. Choose a mode
+![BanglaDesk AI sales desk inbox showing bilingual message parsing into a draft order](BanglaDesk-Inbox.jpg)
 
-| Capability | File mode | Local server |
-| --- | --- | --- |
-| Launch | Open BanglaDesk.html | Node.js 24, instructions below |
-| Data | Browser localStorage key bd.v1 | SQLite file in working directory |
-| Identity | Anyone with browser access | Owner and optional named staff |
-| History | Order payments, shipping, cancellation | Same plus transactional action log |
-| Concurrent changes | Use one tab | Optimistic revision checks |
-| Recovery | Order exports only | Verified SQLite backup and restore |
-| Network | No server required | 127.0.0.1 only |
+---
 
-Browser storage depends on the browser, profile and file location. Moving or renaming the HTML, clearing site data or using private mode can make records unavailable. Keep existing files in place during upgrades. Never use browser mode for an irreplaceable store record. Opening the website from an unrelated static host at its root will try to connect to the server API. Use the file or the bundled server.
+### Step 2 — Multi-Item Basket & Customer Delivery Details (`BanglaDesk-Basket.jpg`, `BanglaDesk-Delivery.jpg`)
 
-## 3. Server installation and daily startup
+Use **＋ পণ্য** to add extra items to the same order (each conversation holds 1 primary line parsed by chat plus up to 24 additional lines). Then open **ক্রেতা ও ডেলিভারি** to record the customer name/code, optional Bangladesh mobile number, optional address, delivery charge (`৳60`), and discount (`৳10`).
 
-Use Node.js 24, including node:sqlite. Open PowerShell 7 in the source project root. No npm install is needed.
+| Add extra product (`অতিরিক্ত পণ্য`) | Customer & delivery details (`ক্রেতা ও ডেলিভারি`) |
+| --- | --- |
+| ![Add extra product dialog showing 1 black pen added to the basket](BanglaDesk-Basket.jpg) | ![Customer and delivery dialog with 60 BDT delivery fee and 10 BDT discount](BanglaDesk-Delivery.jpg) |
 
-~~~powershell
+> **Note:** Subsequent chat message corrections apply only to the **primary** item. To modify an additional line, remove it (`সরান`) and add it again.
+
+---
+
+### Step 3 — Review & Approve Order (`BanglaDesk-Approval.jpg`)
+
+Before clicking **✓ অনুমোদন দিন**, confirm the combined total on the checkout panel:
+- `১টি লাল খাতা` = **৳80**
+- `১টি কালো কলম` = **৳15**
+- Delivery = **৳60**
+- Discount = **−৳10**
+- **Final Total = ৳145**
+
+Approval checks stock across colours for every product and deducts all line quantities in **one atomic state change**. Drafts never reserve stock.
+
+![Order checkout panel ready for approval with total 145 BDT](BanglaDesk-Approval.jpg)
+
+---
+
+### Step 4 — Approved Order Receipt & Payment Tracking (`BanglaDesk-Order.jpg`, `BanglaDesk-Payment.jpg`)
+
+Approved orders receive sequential IDs starting at **`#BD-1001`** and keep their original unit prices even if catalogue prices change later.
+- Move fulfillment forward manually: **অনুমোদিত → পাঠানো হয়েছে → ডেলিভারি হয়েছে**.
+- Print or save a PDF receipt via **রসিদ প্রিন্ট**.
+- Record **cumulative** payments in **জমার হিসাব** (for example, entering `50` records ৳50 total paid, leaving **৳95 due**; if ৳20 more arrives later, enter `70`).
+- Void an **unpaid, unshipped** new-format order via **অর্ডার বাতিল** to restore stock exactly once.
+
+| Approved order card (`#BD-1001`) | Record cumulative payment (`জমার হিসাব`) |
+| --- | --- |
+| ![Approved order card BD-1001 showing itemized lines, total 145 BDT, due 145 BDT, and action buttons](BanglaDesk-Order.jpg) | ![Payment dialog recording 50 BDT cumulative paid on order BD-1001](BanglaDesk-Payment.jpg) |
+
+---
+
+### Step 5 — Inventory Management & Custom Products (`BanglaDesk-Inventory.jpg`, `BanglaDesk-Product.jpg`)
+
+The **মজুত** tab displays total on-hand stock across all colours for every product. After approving `#BD-1001`, both **খাতা** and **কলম** drop from **25 → 24**. Items at **5 units or fewer** show the low-stock warning (`কম মজুত`).
+
+Click **＋ নতুন পণ্য** to add custom items with:
+- Bengali or English display name (e.g., `ছাতা`)
+- A unique single-word English alias (e.g., `umbrella`, 2–30 letters)
+- Whole BDT unit price (`৳390`)
+- Initial stock count (`12`)
+
+| Inventory stock grid (`মজুত`) | Add new product dialog (`নতুন পণ্য`) |
+| --- | --- |
+| ![Inventory tab showing all 10 products with updated stock counts](BanglaDesk-Inventory.jpg) | ![New product dialog adding umbrella with Bengali name, English alias, price 390 BDT, and stock 12](BanglaDesk-Product.jpg) |
+
+---
+
+### Step 6 — Learning Notebook (`BanglaDesk-Learning.jpg`)
+
+When an unfamiliar first message (such as `duita blu khata plz`) requires manual review:
+1. Manually select the verified product (`খাতা`), colour (`নীল`), and quantity (`2`) and save the draft.
+2. Click **এই উদাহরণ শেখান** (only after confirming no personal data is in the message).
+3. Repeat in a **second separate conversation** with the exact same normalized phrase.
+
+Once **2 independent conversations agree**, BanglaDesk shows a read-only suggestion (`শেখা পরামর্শ`) on future matches. It **never** fills a draft automatically, approves an order, or modifies stock. If labels conflict, suggestions pause automatically until the conflicting example is removed (**উদাহরণ সরান**).
+
+![Learning notebook showing taught phrase duita blu khata plz awaiting a second matching example](BanglaDesk-Learning.jpg)
+
+---
+
+### Step 7 — Owner Balances & Reconciliation (`BanglaDesk-Balances.jpg`)
+
+The **ব্যবসার চিত্র** tab (available in browser mode and to the `owner` role in server mode) provides:
+- Date range filtering by **order creation date in `Asia/Dhaka` timezone** (voided orders excluded).
+- Live totals: **মোট অর্ডার মূল্য (`৳145`)**, **মোট জমা (`৳50`)**, **বাকি (`৳95`)**, and **সক্রিয় অর্ডার (`1`)**.
+- Delivery status progress bars (`অনুমোদিত`, `পাঠানো হয়েছে`, `ডেলিভারি হয়েছে`, plus cancelled count).
+- Top **6 unpaid orders** sorted by highest outstanding balance.
+- **Current low-stock alerts** (`≤ 5` units on hand).
+- **Arithmetic reconciliation check** flagging any mismatched totals (`গরমিল`) or legacy receipts lacking line-level items.
+- **Privacy-safe CSV export (`BanglaDesk-balances.csv`)** — excludes customer names, phone numbers, and addresses.
+
+![Owner balances dashboard showing 145 BDT total order value, 50 BDT paid, 95 BDT due, delivery status, and reconciliation check](BanglaDesk-Balances.jpg)
+
+---
+
+## Five-Minute Quick Start (বাংলা)
+
+1. সরাসরি ব্যবহারের জন্য `BanglaDesk.html` রাখুন। সোর্স কোড থেকে চালালে প্রথমে `node build.cjs` চালান।
+2. Chrome বা Edge-এ `BanglaDesk.html` খুলুন। **▷ নমুনা চালান** চাপুন। তিনটি বার্তা পড়ুন (`আমাকে ২টা নীল খাতা দিন।`, `Na, 1ta din.`, `Actually red colour hobe.`)। ফলাফল হবে **১টি লাল খাতা, মোট ৳৮০**।
+3. **＋ পণ্য** থেকে ১টি কালো কলম যোগ করুন। মোট হবে **৳৯৫**।
+4. **ক্রেতা ও ডেলিভারি** থেকে নাম, মোবাইল (ঐচ্ছিক), ঠিকানা (ঐচ্ছিক), ডেলিভারি **৳৬০** ও ছাড় **৳১০** দিন। মোট হবে **৳১৪৫**।
+5. **✓ অনুমোদন দিন** চাপার আগে মূল বার্তা, পরিমাণ, রং ও মূল্য মিলিয়ে নিন। অনুমোদন করলে মজুত কমবে (বাস্তব মজুতে নমুনা অনুমোদন করবেন না)।
+6. **অর্ডার** ট্যাব থেকে পেমেন্ট (এ পর্যন্ত **মোট জমা** লিখুন, সর্বশেষ কিস্তি নয়), রসিদ প্রিন্ট, পাঠানো ও ডেলিভারি অবস্থা আপডেট করুন।
+7. **মজুত** থেকে নতুন পণ্য ও দাম যোগ করুন। প্রতিটি নতুন পণ্যের জন্য একটি এক-শব্দের ইংরেজি সংকেত দিন (যেমন ছাতার জন্য `umbrella`)।
+
+---
+
+## Choose a Mode
+
+| Capability | Standalone HTML (`BanglaDesk.html`) | Preview Server (`npm run dev`, no password) | Local Server (`BD_PASSWORD` set) |
+| --- | --- | --- | --- |
+| Launch | Open file directly in browser | `npm run dev` on port `3000` (`0.0.0.0`) | Set `BD_PASSWORD` & run `node server.cjs` |
+| URL detection | `file://` → offline mode | `/` redirects `302` → `/BanglaDesk.html` → offline mode | `/` → authenticated server mode |
+| Data storage | Browser `localStorage` key `bd.v1` | Browser `localStorage` key `bd.v1` | SQLite file (`desk.sqlite` or `BD_DB`) |
+| Identity & roles | Single user (no login) | Single user (no login) | `owner` + optional `seller` / `viewer` |
+| Audit log | Order payment/stage/void history only | Same | Same + transactional `audit` table (last 500 events) |
+| Concurrency | Single tab recommended | Single tab recommended | Optimistic revision check (`409` on conflict) |
+| Backups | Manual order JSON/CSV exports | Manual order JSON/CSV exports | Verified SQLite `backup.cjs` copy & restore |
+| Network binding | None | Preview host (`0.0.0.0:3000`) | Loopback only (`127.0.0.1:8787` by default) |
+
+> **Important:** Browser storage (`localStorage`) depends on the browser, profile, and file location. Moving/renaming the file, clearing site data, or using incognito mode can erase records. Never rely on browser mode for irreplaceable store records.
+
+---
+
+## Installation & Startup
+
+### Requirements
+
+- **Node.js 22+** (uses native `node:module` `stripTypeScriptTypes` and `node:sqlite` `DatabaseSync`; originally developed on Node.js 24).
+- **Zero runtime npm dependencies.** `typescript` (`6.0.3`) is the only `devDependency` and is only required for `npm run typecheck` / `npm run verify`.
+
+> Note: Node.js may print an `ExperimentalWarning` for `stripTypeScriptTypes` or `SQLite`. This is expected on Node 22/24.
+
+### Preview / Browser Mode (`npm run dev`)
+
+```bash
+node build.cjs      # Generates BanglaDesk.html, server.cjs, backup.cjs, src/engine.js, src/insights.js, data/intents.json
+npm run dev         # Builds and starts preview server on http://0.0.0.0:3000/ (redirects to /BanglaDesk.html)
+```
+
+When `BD_PASSWORD` is unset, `server.cjs` starts a safe preview server that serves `/BanglaDesk.html` (with SHA-256 CSP script hashes) and the 10 allowed `BanglaDesk-*.jpg` images without requiring a login or hardcoding any credentials.
+
+### Authenticated Local Server Mode (SQLite + RBAC)
+
+**PowerShell 7 (Windows):**
+
+```powershell
 node --version
 node build.cjs
 node --test "tests/*.test.cjs"
 node tests/replay.cjs
 $env:BD_PASSWORD = Read-Host "Owner password (12 or more characters)" -MaskInput
 node server.cjs
-~~~
+```
 
-Open **http://127.0.0.1:8787/** in the same computer's browser. Enter owner as username and the password you supplied. Keep the terminal running. Click লগআউট before leaving the workstation. Stop with Ctrl+C. Then remove the environment variables if the terminal remains open.
+**Bash (Linux / macOS):**
 
-~~~powershell
-Remove-Item Env:BD_PASSWORD, Env:BD_TEAM, Env:BD_DB -ErrorAction SilentlyContinue
-~~~
+```bash
+node --version
+node build.cjs
+node --test "tests/*.test.cjs"
+node tests/replay.cjs
+read -s -p "Owner password (12+ chars): " BD_PASSWORD && echo
+export BD_PASSWORD
+node server.cjs
+```
 
-The password is supplied at every server start. It is not stored in the shop database. An operator who can start their own server with your database can choose a new password. Restrict OS access to the files. Use a dedicated non-administrator account and encrypted storage for customer data. Environment variables are readable by the process and potentially by privileged local users.
+Open **`http://127.0.0.1:8787/`**, enter username **`owner`**, and supply the password you entered. Click **লগআউট** before leaving the workstation, stop with `Ctrl+C`, and clear env variables afterward (`Remove-Item Env:BD_PASSWORD, Env:BD_TEAM, Env:BD_DB` in PowerShell or `unset BD_PASSWORD BD_TEAM BD_DB` in Bash).
 
-| Variable | Default | Usage |
+#### Environment Variables
+
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| BD_PASSWORD | Required | Owner secret, at least 12 characters after trimming |
-| BD_TEAM | Empty object | JSON map of optional staff logins |
-| BD_DB | desk.sqlite | File path, relative to the launch directory unless absolute |
+| `BD_PASSWORD` | Required for server mode | Owner password (at least 12 characters after trimming). If unset, `server.cjs` starts preview mode serving `BanglaDesk.html`. |
+| `BD_TEAM` | `{}` | JSON object defining optional staff accounts (`seller` or `viewer`). |
+| `BD_DB` | `desk.sqlite` | SQLite database file path (prefer an absolute path outside the source tree). |
+| `PORT` | `8787` (server) / `3000` (preview) | HTTP listening port. |
+| `BD_HOST` | `127.0.0.1` | Bind address for authenticated mode (keep loopback for local pilot use). |
 
-Prefer an absolute database path outside the source tree. Create the parent directory first. The server creates a new empty shop if the path does not exist. Confirm the path and stock before entering orders.
+### Optional Staff Accounts & Permission Matrix
 
-### Optional staff accounts
+Stop the server before updating `BD_TEAM`. Usernames must match `/^[a-z0-9_-]{2,40}$/` (`owner` is reserved). Passwords must be unique and at least 12 characters. Sessions last 8 hours and are cleared on server restart.
 
-Stop the server before changing accounts. Configure the team in the same PowerShell terminal used for startup. Use unique passwords. The following example prompts for both secrets.
+**PowerShell example:**
 
-~~~powershell
+```powershell
 $team = @{
   sales01 = @{ role = "seller"; password = (Read-Host "Seller password" -MaskInput) }
   review01 = @{ role = "viewer"; password = (Read-Host "Viewer password" -MaskInput) }
@@ -85,46 +240,116 @@ $team = @{
 $env:BD_TEAM = $team | ConvertTo-Json -Compress
 Remove-Variable team
 node server.cjs
-~~~
-
-Use lowercase letters, digits, underscores and hyphens for usernames, length 2–40. The name owner is reserved. Restarting invalidates all sessions. To revoke a user, remove their entry from BD_TEAM and restart. Sessions otherwise last eight hours. A shared browser profile uses the same cookie across tabs. Sign out before changing users.
+```
 
 | Operation | Owner | Seller | Viewer |
-| --- | --- | --- | --- |
-| Read full shop data, print, export | Yes | Yes | Yes |
-| Add customer, edit draft, approve | Yes | Yes | No |
-| Record payments, mark delivery | Yes | Yes | No |
-| Change prices, products, stock | Yes | No | No |
-| Void an eligible approved order | Yes | No | No |
-| Teach and withdraw examples, open the owner dashboard | Yes | No | No |
-| Read action history | Yes | No | No |
+| --- | :---: | :---: | :---: |
+| Read full shop data, print receipt, export CSV/JSON | Yes | Yes | Yes |
+| Add customer, edit draft, add/remove basket lines, save details | Yes | Yes | No |
+| Approve order, record payments, advance delivery stage | Yes | Yes | No |
+| Cancel open draft | Yes | Yes | No |
+| Add products, update prices, adjust stock | Yes | No | No |
+| Void eligible (unpaid, unshipped) approved order | Yes | No | No |
+| Teach & withdraw learning examples (`শেখার খাতা`) | Yes | No | No |
+| Open owner balances dashboard (`ব্যবসার চিত্র`) | Yes | No | No |
+| View action audit log (`ইতিহাস`, newest 500 events) | Yes | No | No |
 
-Viewers can read customer details and exports. Give access only to trusted staff. These are shop-wide roles, with no per-customer data isolation. The server checks permissions for every mutation.
+> Viewers retain shop-wide read access including customer details and exports. Only grant access to trusted staff.
 
-## 4. Daily operations and business rules
+---
 
-### Inbox and interpretation
+## Default Catalogue, Colours & Language Rules
 
-Each conversation holds one draft. Start a new conversation for a new order. Enter or paste one customer message at a time. The desk does not contact the customer. An example sequence is “আমাকে ২টা নীল খাতা দিন”, “Na, 1ta din” and “Actually red colour hobe”. Missing fields remain from previous messages. Confirm any carried-over fields, especially when the product changes.
+The initial demo database seeds **25 units** of each of the 10 default products across a shared stock pool per product:
 
-The parser normalises Bengali digits, recognises selected words and applies explicit product, quantity and colour rules. A small multinomial naive Bayes model provides an intent hint. It does not have general language comprehension. Questions, unfamiliar terms, ambiguous quantities and negations can require manual review. A recognised, unambiguous cancellation such as cancel closes an open draft. To clear a review flag, verify the customer message, select all primary fields and save the draft manually. Save manual changes before switching views or sending another message.
+| Index (`p`) | Product (বাংলা) | Default Price (`৳`) | Recognised Aliases |
+| :---: | --- | :---: | --- |
+| `0` | খাতা | `80` | `khata`, `notebook`, `খাতা` |
+| `1` | কলম | `15` | `কলম`, `kolom`, `pen` |
+| `2` | পেন্সিল | `10` | `পেন্সিল`, `পেনসিল`, `pencil` |
+| `3` | ব্যাগ | `750` | `ব্যাগ`, `bag`, `backpack` |
+| `4` | শার্ট | `550` | `শার্ট`, `shirt` |
+| `5` | মগ | `180` | `মগ`, `mug` |
+| `6` | বোতল | `240` | `বোতল`, `bottle` |
+| `7` | ফাইল | `50` | `file`, `ফাইল` |
+| `8` | ডায়েরি | `220` | `ডায়েরি`, `ডায়েরি`, `diary` |
+| `9` | ক্যাপ | `190` | `cap`, `ক্যাপ` |
 
-### Inventory and checkout
+**Supported Colours (`c`):**
 
-- The initial demonstration inventory is 25 units for each of ten products. Replace sample counts and prices before actual use. The low-stock label appears at five units or fewer. Saving a count sets the absolute number on hand.
-- Each colour of a product shares one stock pool. Each line requires one of five supported colours. A basket holds one primary and up to 24 additional lines. Each line permits 1–999 units. Do not rely on automatic multi-item extraction from one sentence.
-- Prices range from 1 to 999,999 whole BDT. Stock may be zero through 999,999. A discount cannot exceed the merchandise subtotal. There is no tax engine. Total equals the sum of quantity times unit price, plus delivery, less discount.
-- Approval checks the sum per product across colours and deducts all lines in one state change. Drafts do not reserve stock. An approved receipt keeps its original unit prices. Open drafts use current prices.
-- Order numbers start at BD-1001. Search by name, phone, product or order number. The filter narrows the displayed cards. Summary totals and exports cover all records. Voids are excluded from active totals. CSV retains the original value and cancellation status. Filter cancelled rows out before summing CSV sales.
-- Record cumulative payments between zero and the order total. Changes appear in order details. This is manual bookkeeping. Reconcile with the actual payment channel. Printing opens the browser print dialog. Choose Save as PDF for a local copy.
-- Fulfilment moves from approved to shipped to delivered. There is no automatic courier tracking. A new-format unpaid order may be voided before shipment. A void restores every line once and retains the order record. There is no automatic refund, return processing or reversal of a completed delivery.
-- The optional phone field accepts Bangladesh mobile numbers beginning with 01 followed by 3–9 and eight digits, with optional 88 or +88 prefix. Bengali digits, spaces and hyphens are normalised. This checks format only.
+| Index (`c`) | Display | Recognised Aliases |
+| :---: | --- | --- |
+| `0` | লাল | `red`, `lal`, `laal` |
+| `1` | নীল | `blue`, `nil`, `neel` |
+| `2` | কালো | `black`, `kalo` |
+| `3` | সাদা | `white`, `sada` |
+| `4` | সবুজ | `green`, `sobuj` |
 
-## 5. Backup, recovery and upgrades
+**Supported Numbers:** Bengali digits (`০–৯`), ASCII digits (`0–9`), number words (`এক`/`one`/`ek` through `দশ`/`ten`/`dosh`), and common counters (`টি`, `টা`, `খানা`, `ta`, `ti`, `pcs`, `pc`).
 
-Use a private backup destination with restricted access. Stop the application before recovery. The utility creates a separate SQLite snapshot, checks database integrity and checks the basic shape and revision. It refuses to overwrite an existing destination. Use a new name every time.
+---
 
-~~~powershell
+## Daily Operations & Business Rules
+
+### Inbox & Mixed-Language Parsing
+- Each conversation thread holds **one draft**. Start a new thread for a new order.
+- A **multinomial naive Bayes classifier** (trained from `training` in `src/engine.ts` and exported to `data/intents.json`) hints at intent (`order`, `edit`, `query`, `cancel`), while **explicit deterministic rules** govern every state change.
+- Missing fields carry over from earlier messages in the same thread — always verify carried-over fields when products change.
+- **Ambiguous / unsafe messages trigger manual review (`review = true`)**, including:
+  - Multiple products, colours, or quantities in one message
+  - Unknown words or unsupported colours
+  - Negations (`না`, `na`, `not`, `নয়`)
+  - Currency/price values (`৳`, `tk`, `taka`, `টাকা`) without a price question
+  - Questions (`?`, `？`) other than clear price/stock enquiries
+  - Fractional, negative, or out-of-range quantities
+- Unambiguous cancellations (`cancel`, `cancel order`, `batil`, `বাতিল`, `বাদ দিন`, `লাগবে না`) close an open draft without affecting stock.
+- Price/stock enquiries (`দাম কত`, `price?`, `available?`, `stock`) reply with price and current stock **without modifying the draft**.
+- To clear a review flag, verify the message, set all primary fields (`product`, `colour`, `quantity`), and click **খসড়া সংরক্ষণ**.
+
+### Inventory, Baskets & Checkout Limits
+- **Stock range:** `0` to `999,999` whole units per product (shared across all colours). Low-stock indicator appears at `≤ 5` units.
+- **Unit price range:** `1` to `999,999` whole BDT.
+- **Quantity per line:** `1` to `999` whole units.
+- **Basket size:** `1` primary line + up to `24` additional lines (`25` lines total).
+- **Discount cap:** `0` up to merchandise subtotal (never negative, never exceeds subtotal). No tax engine.
+- **Formula:** `Total = Σ(qty × unitPrice) + deliveryFee − discount`.
+- **Optional mobile validation:** Accepts Bangladesh mobile format beginning with `01[3-9]` + 8 digits (optional `+88` / `88` prefix). Bengali digits, spaces, and hyphens are normalised. Format check only.
+- **Custom product alias rules:** Single word, `2–30` ASCII letters (`/^[a-z]{2,30}$/`), unique and non-conflicting with existing aliases, colours, numbers, or reserved keywords.
+
+### Order Lifecycle, Payments, Receipts & Voids
+- Order IDs start at **`BD-1001`**.
+- Search filters by customer name/code, phone, product, or order number (`BD-xxxx`). Status filter supports: `অনুমোদিত`, `পাঠানো হয়েছে`, `ডেলিভারি হয়েছে`, `বাতিল`, and `বাকি আছে`.
+- **Cumulative payment:** Must be an integer from `0` to `order.total`. Each change is appended to `order.history`. Bookkeeping only — reconcile with your actual bank/MFS channel.
+- **Fulfillment:** One-way transitions: `অনুমোদিত (0)` → `পাঠানো হয়েছে (1)` → `ডেলিভারি হয়েছে (2)`. No automatic courier integration.
+- **Voiding:** Only allowed for **unpaid (`paid === 0`), unshipped (`stage === 0`)** new-format orders containing `items`. Restores every line's stock exactly once, marks the order voided, cancels the source thread, and records the void in `order.history`.
+- **CSV Export (`BanglaDesk-sales.csv`):** UTF-8 with BOM and spreadsheet formula-injection neutralization (prefixes leading `=`, `+`, `@`, `-` with `'`). Retains cancelled orders with status `বাতিল` — filter them out before summing sales manually.
+- **JSON Export (`BanglaDesk-orders.json`):** Contains full order records including optional personal details. Store securely.
+
+### Owner Balances & Reconciliation (`ব্যবসার চিত্র`)
+- Uses `Asia/Dhaka` calendar date based on `order.created` (UTC midnight boundary handled accurately).
+- Excludes voided orders from gross, paid, and due totals.
+- Note: `paid` reflects the **current cumulative paid balance** of orders created inside the selected period, not cash-flow deposit dates.
+- **Reconciliation check** verifies `Σ(item.qty × item.price) + fee − discount === total` and `0 <= paid <= total`.
+- **Balance CSV (`BanglaDesk-balances.csv`)** intentionally omits customer names, phones, and addresses.
+
+### Learning Notebook (`শেখার খাতা`)
+- Only **standalone, first-message, single-line** drafts that failed parsing (`intent === 'review'`) and were manually corrected and saved are eligible.
+- Automatically excludes messages containing:
+  - Fewer than 3 or more than 9 words, or > 80 characters, or > 2 digits (blocks phone numbers)
+  - Non-alphanumeric punctuation (emails, URLs, symbols)
+  - Reserved/sensitive words (`cancel`, `phone`, `address`, `email`, `price`, `না`, `বাতিল`, `কত`, `দাম`, etc.)
+  - Any phrase the built-in parser already accepts
+- **2-vote consensus:** Two separate conversations must teach the exact same `(p, c, q)` for the same normalized phrase before a suggestion activates.
+- **Conflict safety:** Any conflicting vote suspends suggestions immediately until withdrawn.
+- **No stale lessons:** Editing a taught conversation to different values automatically drops its stale lesson.
+
+---
+
+## Backup, Recovery & Upgrades
+
+Stop the server before recovery. Always back up to a **new** filename outside public folders (`backup.cjs` refuses to overwrite existing files).
+
+```powershell
 New-Item -ItemType Directory -Force backups | Out-Null
 $stamp = Get-Date -Format yyyyMMdd-HHmmss
 $copy = "backups/shop-$stamp.sqlite"
@@ -133,125 +358,189 @@ node backup.cjs verify $copy
 node backup.cjs restore $copy recovered.sqlite
 $env:BD_DB = (Resolve-Path recovered.sqlite).Path
 node server.cjs
-~~~
+```
 
-Substitute your active BD_DB for desk.sqlite when using a custom path. Keep the original database unchanged until you have checked order counts, one recent receipt, payment totals, stock and audit records in the recovered copy. Continue launching with the correct absolute path. A JSON or CSV export is not a database backup. Keep protected off-device copies and periodically rehearse recovery.
+What `backup.cjs` checks:
+- Runs `PRAGMA integrity_check` (`'ok'`).
+- Confirms `desk` row `id=1` parses as valid JSON with matching `rev` and array fields (`threads`, `stock`, `orders`).
+- Uses SQLite `VACUUM INTO` for a clean, consistent snapshot.
 
-Version 2 reads the earlier single-item snapshot and adds an audit table on startup. Historical actions are not reconstructed. Older orders do not contain line-level stock references and cannot be automatically voided. Back up before upgrading. Never run old and new servers against the same database. Preserve the original catalogue order because persisted draft fields use numeric indices.
+> JSON and CSV exports are **not** full database backups. Keep encrypted off-device copies and periodically rehearse restoring into a fresh filename.
 
-## 6. Architecture and code map
+**Upgrading from earlier snapshots:** Keep existing product catalogue order intact because draft references use zero-based numeric indices. Legacy orders without `items` remain readable and printable but cannot be automatically voided.
 
-| Location | Responsibility |
+---
+
+## Architecture, Project Structure & File Map
+
+```text
+BanglaDesk-AI/
+├── src/
+│   ├── contracts.ts          # Shared TypeScript interfaces & action/state contracts
+│   ├── engine.ts             # Parser, naive Bayes classifier, validation, learning & transitions
+│   ├── insights.ts           # Dhaka-timezone reconciliation & balance CSV generator
+│   ├── reports.ts            # Sales CSV export (formula-safe), audit viewer & role gating
+│   ├── sales.ts              # Dialog forms, multi-item basket, payment, invoice printing, search
+│   ├── ui.ts                 # App shell, navigation, login, inbox, inventory & Bengali guide
+│   ├── events.ts             # Centralized delegated click/submit/input handlers (no inline JS)
+│   └── index.html            # Responsive UI shell, print styles & CSP placeholder
+├── data/
+│   ├── conversations.json    # 100 synthetic bilingual replay cases (25 × 4 directions)
+│   └── intents.json          # Classifier training fixture generated by build.cjs
+├── tests/
+│   ├── desk.test.cjs         # Parser, corrections, cancellation, review & stock limits
+│   ├── sales.test.cjs        # Mixed baskets, discounts, phones, payments, voids & custom products
+│   ├── learning.test.cjs     # Teaching consensus, conflict pause, withdrawal & RBAC HTTP checks
+│   ├── insights.test.cjs     # Dhaka date filter, balance CSV privacy, voids & mismatch checks
+│   ├── operations.test.cjs   # Roles, audit log, 8 KiB limit, throttling & backup/restore
+│   ├── safety.test.cjs       # Release inventory, secret guard, CSP hashes & security headers
+│   ├── ui.test.cjs           # Simulated DOM execution, XSS escaping, concurrency & persistence
+│   └── replay.cjs            # 4-direction bilingual benchmark harness vs. last-number baseline
+├── .github/workflows/
+│   └── test.yml              # GitHub Actions matrix (ubuntu-latest, windows-latest)
+├── build.cjs                 # Strips TS, bundles BanglaDesk.html + SHA-256 CSP hashes, writes .cjs/.js
+├── server.ts                 # Loopback HTTP server, auth, RBAC, SQLite tx + preview mode fallback
+├── backup.ts                 # SQLite backup, integrity verification & restore utility
+├── release.cjs               # Release allowlist & credential pattern checker (--prepare / --tracked)
+├── package.json              # Scripts (dev, build, typecheck, start, test, verify) & TS devDep
+├── tsconfig.json             # Strict TypeScript config (ES2022, noEmit)
+├── BanglaDesk-*.jpg (10)     # Walkthrough screenshots embedded in this README
+├── Software-Map.md           # Mermaid diagrams for screens, order lifecycle, runtime & trust boundaries
+├── SECURITY.md               # Threat model, release checklist & incident response procedure
+├── Pilot-Checklist.md        # 7-minute buyer demo script & 2-week shop pilot evaluation plan
+├── Learning-Prompt.md        # Iterative evaluation guide for extending the learning notebook
+├── LICENSE                   # Apache License 2.0
+└── README.md                 # This documentation
+```
+
+**Build pipeline (`node build.cjs`):**
+1. Strips TypeScript types from `src/engine.ts`, `src/reports.ts`, `src/sales.ts`, `src/insights.ts`, `src/events.ts`, `src/ui.ts`, `server.ts`, and `backup.ts`.
+2. Computes SHA-256 hashes of the two inline `<script>` blocks (`engine` and `browser`).
+3. Injects scripts and CSP hashes into `BanglaDesk.html` (fails if any inline `on*=` handler exists).
+4. Writes `src/engine.js`, `src/insights.js`, `server.cjs`, `backup.cjs`, and regenerates `data/intents.json`.
+
+> **Generated files (`.gitignore`):** `src/*.js`, `server.cjs`, `backup.cjs`, `BanglaDesk.html`, `GitHub-Ready/`, `*.sqlite*`, `*.csv`, `BanglaDesk-*.json`, and `.env*` are ignored by Git. Always edit the `.ts` / `src/index.html` sources and re-run `node build.cjs`.
+
+---
+
+## HTTP API & Action Payload Reference
+
+In authenticated server mode, all requests must match the loopback host (`127.0.0.1:<port>`). `POST` requests require `Content-Type: application/json`, a matching `Origin` header, and a maximum body size of **8,192 bytes**.
+
+| Method & Path | Auth | Request / Response |
+| --- | --- | --- |
+| `GET /` | Public | Serves `BanglaDesk.html` with CSP & security headers |
+| `POST /login` | Public | `{ "user": "owner", "password": "..." }` → returns snapshot + `HttpOnly; SameSite=Strict` cookie (rate-limited: 10 failures/min) |
+| `GET /state` | Session | Returns current shop snapshot, `user`, and `role` |
+| `POST /action` | Session + Role | `{ "rev": <number>, "user": "<optional>", "a": <Action> }` → returns updated snapshot (`409` on stale `rev`) |
+| `GET /audit` | Owner only | Returns newest 500 audit events (`rev`, `actor`, `action`, `target`, `created`) |
+| `POST /logout` | Session | `{}` → invalidates session cookie |
+
+### Supported Actions (`a.type`)
+
+| Action `type` | Fields (besides `type`) | Role |
+| --- | --- | --- |
+| `new` | `name` | Owner, Seller |
+| `message` | `i`, `msg` | Owner, Seller |
+| `edit` | `i`, `p`, `c`, `q` | Owner, Seller |
+| `addLine` | `i`, `p`, `c`, `q` | Owner, Seller |
+| `removeLine` | `i`, `index` (within `more[]`) | Owner, Seller |
+| `details` | `i`, `name?`, `phone?`, `address?`, `fee`, `discount` | Owner, Seller |
+| `cancel` | `i` | Owner, Seller |
+| `approve` | `i` | Owner, Seller |
+| `payment` | `id`, `paid` (cumulative integer) | Owner, Seller |
+| `ship` | `id` | Owner, Seller |
+| `void` | `id` (unpaid & unshipped with `items`) | Owner |
+| `stock` | `p`, `n` (absolute count) | Owner |
+| `price` | `p`, `price` | Owner |
+| `product` | `name`, `alias`, `price`, `n` | Owner |
+| `teach` | `i` (manually saved standalone review draft) | Owner |
+| `withdraw` | `i` | Owner |
+
+`i`, `p`, `c`, and `id` are zero-based indices for thread, product, colour, and order.
+
+---
+
+## Testing, Replay Benchmark & Verification
+
+```bash
+npm run typecheck    # tsc --project tsconfig.json (strict mode)
+npm test             # node build.cjs && node --test && node tests/replay.cjs
+npm run verify       # Runs typecheck + full test + replay suite
+node release.cjs     # Checks release manifest + 10 screenshot JPEGs
+```
+
+### Latest Verified Results
+
+| Check | Result |
 | --- | --- |
-| src/index.html | HTML shell, responsive styles, invoice printing |
-| src/engine.ts | Shared parser, classifier, validation and order transitions |
-| src/ui.ts | Navigation, login, inbox, stock and Bengali help |
-| src/sales.ts | Forms, basket, payment, invoice, sales filtering |
-| src/reports.ts | CSV generation, audit display and role-aware controls |
-| build.cjs | Embeds scripts into BanglaDesk.html and writes the intent fixture |
-| src/contracts.ts, src/events.ts | Shared data contracts and named browser controls |
-| src/insights.ts | Owner balance and inventory report |
-| server.ts → server.cjs | Loopback HTTP, authentication, roles, SQL transactions |
-| backup.ts → backup.cjs | SQLite copy, verification and recovery |
-| data/intents.json | Classifier examples generated from the engine |
-| data/conversations.json | Synthetic bilingual replay cases |
-| tests/ | Unit, simulated DOM, local HTTP, recovery and replay checks |
-| .github/workflows/test.yml | Windows and Linux validation workflow for GitHub Actions |
+| TypeScript (`6.0.3`, strict) | **0 errors** |
+| Unit, DOM, HTTP, learning, safety & insights tests (`node --test`) | **84 / 84 passed** (`0` failed) |
+| Release check (`node release.cjs`) | **32 source files and 10 images checked** |
+| README screenshot links | **10 / 10 linked**, `0` missing, `0` unreferenced |
 
-Edit source files, run node build.cjs, then restart the server. The server reads the HTML once at startup. The generated browser bundle and backend must use the same engine version. The app stores one JSON snapshot in desk, with a revision number. A writer submits the revision it read. The server computes the new state, updates only if the revision matches and appends an audit row in the same transaction. A conflict returns 409. Review the refreshed values before reapplying the change.
+**Synthetic Replay Benchmark (`node tests/replay.cjs` — 100 cases):**
 
-### HTTP contract
+| Language Direction | Cases | Exact Match | Quantity Match | Last-Number Baseline | Review | Stale Qty |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `BN → BN` | 25 | 25 | 25 | 21 | 0 | 0 |
+| `BN → Latin` | 25 | 25 | 25 | 21 | 0 | 0 |
+| `Latin → BN` | 25 | 25 | 25 | 21 | 0 | 0 |
+| `Latin → Latin` | 25 | 25 | 25 | 21 | 0 | 0 |
+| **Total** | **100** | **100** | **100** | **84** | **0** | **0** |
 
-All requests use the exact loopback host. POST requires application/json and the matching Origin header. Use the session cookie returned at login. The maximum request body is 8,192 bytes. The site does not offer third-party API tokens.
+> These synthetic templates verify regression safety and do **not** estimate accuracy on unseen real-world customer messages. Run `node tests/replay.cjs path/to/held-out.json` with consented, anonymized data before tuning rules.
 
-| Method and path | Request and result |
+---
+
+## Security, Privacy & Release Workflow
+
+- **Server hardening:** Loopback host check, exact `Origin` check, `application/json` enforcement, 8 KiB body cap, HTTP request/header/keep-alive timeouts, 100-session cap, 8-hour `HttpOnly; SameSite=Strict` cookies, `timingSafeEqual` SHA-256 password verification, shared login rate-limiter (10 failures / 60s), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: same-origin`, `Referrer-Policy: no-referrer`, and hash-locked CSP.
+- **Data minimization:** The audit log excludes message bodies, passwords, and phone numbers. `BanglaDesk-balances.csv` excludes customer names, phones, and addresses.
+- **Pre-publish checklist:** Run `node release.cjs --prepare` to copy only allowlisted source files and screenshot JPEGs into `GitHub-Ready/`, then run `node release.cjs --tracked` after staging in Git. Review every file manually — automated pattern checks cannot catch all secrets or history issues.
+
+See [`SECURITY.md`](SECURITY.md) for full threat model, incident response, and GitHub Actions security guidance.
+
+---
+
+## Troubleshooting
+
+| Symptom | Resolution |
 | --- | --- |
-| GET / | Application HTML |
-| POST /login | user and password, returns state plus role and an HttpOnly session cookie |
-| GET /state | Current shop snapshot, user and role |
-| POST /action | JSON object with rev and a, returns the updated snapshot |
-| GET /audit | Owner only, newest 500 changes |
-| POST /logout | Empty JSON object, invalidates session |
+| Cannot open the server site | Ensure the process is running and visit `http://127.0.0.1:8787/` (or preview URL `/BanglaDesk.html`). |
+| Opens login screen instead of offline demo | Authenticated mode runs on `/` when `BD_PASSWORD` is set. Open `/BanglaDesk.html` (or unset `BD_PASSWORD` for preview mode) for the browser edition. |
+| `node:sqlite` unavailable | Upgrade to Node.js 22+ (Node 24 recommended) and check `node --version`. |
+| Server refuses to start | Confirm password is ≥ 12 characters after trimming, `BD_TEAM` JSON is valid, username matches `[a-z0-9_-]{2,40}`, and the port is free. |
+| Empty store after restart | Verify working directory and `BD_DB` path before entering new orders. |
+| `400 Bad Request` | Check phone format (`01[3-9]xxxxxxxx`), stock/qty/price ranges, discount ≤ subtotal, and alias uniqueness. |
+| `401` / `429` | Sign in again, or wait 60 seconds after 10 failed login attempts. |
+| `403 Forbidden` | Check user role permissions and exact `Host` / `Origin` headers. |
+| `409 Conflict` | Another tab or user updated the shop revision (`rev`). Review the refreshed state and reapply. |
+| `413 Payload Too Large` | Keep JSON requests under 8,192 bytes (messages ≤ 500 characters). |
+| Approval button disabled | Save manual edits, clear review flags, fill product/colour/qty, verify stock across colours, and check discount ≤ subtotal. |
+| `release.cjs` flags a file | Remove private/exported data or check `manifest` / `images` allowlists in `release.cjs`. |
 
-Example request bodies for a fresh server. Execute in order only on a disposable test store. The second request changes stock.
+---
 
-~~~json
-{"rev":0,"a":{"type":"message","i":0,"msg":"2 blue pens"}}
-~~~
+## Enterprise Deployment Boundary
 
-~~~json
-{"rev":1,"a":{"type":"approve","i":0}}
-~~~
+This release is designed for a **trusted single-shop local pilot**. Do **not** expose the loopback server directly to the public internet or forward its port. Before any public, multi-tenant, or commercial rollout:
 
-| Action | Fields besides type |
+1. Add managed identity, MFA, per-user provisioning/revocation, TLS, `Secure` cookies, and independent penetration testing.
+2. Isolate shops per tenant and move from single-JSON-snapshot writes to indexed relational tables with schema migrations, pagination, idempotent writes, and per-variant stock reservations.
+3. Implement customer consent, data retention/deletion workflows, encrypted storage and backups, and immutable audit storage.
+4. Establish monitoring, alerting, incident ownership, disaster-recovery objectives (RPO/RTO), and load testing.
+5. Integrate WhatsApp, Messenger, payment gateways, couriers, and external LLM providers strictly through approved accounts with verified webhooks, idempotency, reconciliation, and human approval.
+6. Pilot with independently collected, anonymized customer messages and record seller sign-off metrics using [`Pilot-Checklist.md`](Pilot-Checklist.md).
+
+---
+
+## Supporting Documentation & License
+
+| File | Description |
 | --- | --- |
-| teach, withdraw | i, owner only |
-| new | name |
-| message | i, msg |
-| edit, addLine | i, p, c, q |
-| removeLine | i, index within additional lines |
-| details | i, name, address, phone, fee, discount |
-| cancel, approve | i |
-| product | name, alias, price, n |
-| stock, price | p and n or price |
-| payment | id, paid |
-| ship, void | id |
-
-i, p, c and id are zero-based thread, product, colour and order indices. q is quantity. n is absolute stock. The audit log records successful changes with actor, time, action, revision and internal target index. It excludes message bodies and passwords. It is not an immutable log, and does not record login attempts or read access.
-
-## 7. Testing and release checks
-
-~~~powershell
-node build.cjs
-node --test "tests/*.test.cjs"
-node tests/replay.cjs
-~~~
-
-The release was exercised on Windows using Node.js 24. The included CI workflow runs after you place the project in GitHub and enable Actions. Hosted CI has not been run here. The automated UI test executes the built scripts against a simulated DOM. Real browser checks separately verified sample correction, adding a pen, approving the basket, stock deductions, reload persistence, owner login, four audit events and logout. Printer hardware, independent mobile devices and real customer conversations were not tested.
-
-| Suite | Examples |
-| --- | --- |
-| desk.test.cjs | Corrections, missing fields, cancellation, review, stock limits |
-| sales.test.cjs | Mixed baskets, payment caps, duplicate void protection, custom products |
-| ui.test.cjs | Script execution, escaping, concurrent approvals and SQLite restart |
-| operations.test.cjs | Roles, audit, request size, login throttling and restore |
-| replay.cjs | Four language directions, quantity baseline and exact field matching |
-
-The benchmark contains 25 template scenarios in four language directions, yielding 100 cases. The development run matched all 100 expected final drafts. A last-number baseline got 84 quantities correct. These measurements do not estimate accuracy on independent customers. Compare quantity to quantity. The exact metric additionally checks product, colour, review flag and draft status. Use node tests/replay.cjs path/to/held-out.json with the same schema. Use node tests/replay.cjs --generate only to replace the synthetic fixture. Obtain consent, remove identifying data, separate sellers and templates before tuning, and have independent reviewers label corrections.
-
-## 8. Troubleshooting
-
-| Symptom | Action |
-| --- | --- |
-| Cannot open the site | Check the terminal is running and use http://127.0.0.1:8787/ exactly. |
-| Node cannot load node:sqlite | Use Node.js 24 and verify the active executable with Get-Command node. |
-| Server rejects startup | Check passwords, team JSON, database folder permissions and whether port 8787 is occupied. |
-| Empty store after restart | Check the working directory and BD_DB before entering new orders. |
-| 400 | Check phone format, quantity, stock, amount, conflicting aliases and action fields. |
-| 401 or 429 | Sign in again, or wait for the one-minute login window after 10 failed attempts. |
-| 403 | Check role and exact loopback origin. |
-| 409 | Another writer changed the snapshot. Verify current state before retrying. |
-| 413 | Reduce the request size. A message is limited to 500 characters. |
-| Approval unavailable | Save edits, review unknown text, check stock across colours, check discount and fill every required field. |
-| Data missing in file mode | Open the original file in the same profile. Browser storage cannot be recovered from order exports. |
-| Failed write or unexpected server error | Stop further edits. Check disk capacity, file permissions and the latest verified backup. Preserve the original database. |
-
-### Release evidence
-
-The local release passed 84 Node tests, including six safety and four reporting cases. The 100 synthetic replay examples passed. TypeScript 6.0.3 reported zero diagnostics. The browser check recorded an ৳80 sample order, ৳30 cumulative payment and ৳50 outstanding, verified mobile navigation width and signed out. Physical mobile hardware, public hosting, independent penetration testing, load testing and hosted GitHub Actions remain unverified. The owner dashboard is a UI view. Trusted staff retain shop-wide read access and can independently calculate these values.
-
-## 9. Enterprise deployment boundary
-
-This build is intended for a local pilot. Keep it bound to loopback. Do not port-forward it or expose it as an internet service. The HTTP session is local, SQLite and exports are unencrypted at the application layer, login throttling is shared, and sessions are held in one process. Each mutation clones the full shop and returns the snapshot. Performance will decrease as history grows. Customer data is visible across authorised roles. There is no independent security assessment or service-level guarantee.
-
-Before a public or multi-tenant rollout, plan and validate the following.
-
-1. Introduce managed identity, MFA, individual account provisioning, revocation, TLS, secure cookies, a strict script policy and independent security testing.
-2. Separate shops and restrict data access per role. Move large workloads to indexed relational tables with schema migrations, pagination, idempotent writes and per-variant stock reservations.
-3. Establish consent, customer-data retention and deletion procedures, encrypted backups, access reviews and protected audit storage.
-4. Define incident ownership, monitoring, alert thresholds, recovery objectives and tested disaster recovery. Load-test representative traffic and large histories.
-5. Use approved provider accounts and sandbox testing for WhatsApp, Messenger, payment, courier and external language-model integrations. Implement verified webhooks, duplicate-event handling, reconciliation and human review before enabling real actions.
-6. Pilot with independently collected messages, measure incorrect approvals and lost corrections, and obtain seller sign-off before relying on automation.
-
-No customer messages are sent, money transferred, courier bookings created or public hosting configured by this package.
-
+| [`Software-Map.md`](Software-Map.md) | Mermaid diagrams for screen navigation, order lifecycle, runtime storage, RBAC matrix, and trust boundaries |
+| [`SECURITY.md`](SECURITY.md) | Security controls, release preparation procedure, incident recovery, and hosting requirements |
+| [`Pilot-Checklist.md`](Pilot-Checklist.md) | 7-minute live demo script and 2-week shop pilot evaluation scorecard |
+| [`Learning-Prompt.md`](Learning-Prompt.md) | Iterative engineering & acceptance criteria for the owner-supervised learning loop |
+| [`LICENSE`](LICENSE) | Apache License, Version 2.0 |

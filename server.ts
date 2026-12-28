@@ -216,10 +216,68 @@
 
   module.exports = createServer
   if (require.main === module) {
-    const team = JSON.parse(process.env.BD_TEAM || '{}')
-    const file = process.env.BD_DB || 'desk.sqlite'
-    createServer(process.env.BD_PASSWORD!, file, team).listen(8787, '127.0.0.1', () => {
-      console.log('BanglaDesk http://127.0.0.1:8787/')
-    })
+    if (process.env.BD_PASSWORD) {
+      const team = JSON.parse(process.env.BD_TEAM || '{}')
+      const file = process.env.BD_DB || 'desk.sqlite'
+      const port = Number(process.env.PORT) || 8787
+      const host = process.env.BD_HOST || '127.0.0.1'
+      createServer(process.env.BD_PASSWORD, file, team).listen(port, host, () => {
+        console.log('BanglaDesk http://' + host + ':' + port + '/')
+      })
+    } else {
+      const port = Number(process.env.PORT) || 3000
+      const html = fs.readFileSync(__dirname + '/BanglaDesk.html', 'utf8') as string
+      const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .map(
+          (m) =>
+            "'sha256-" +
+            nodeCrypto.createHash('sha256').update(m[1].replace(/\r\n?/g, '\n')).digest('base64') +
+            "'",
+        )
+        .join(' ')
+      const assets = new Set([
+        'BanglaDesk-Inbox.jpg',
+        'BanglaDesk-Basket.jpg',
+        'BanglaDesk-Delivery.jpg',
+        'BanglaDesk-Approval.jpg',
+        'BanglaDesk-Order.jpg',
+        'BanglaDesk-Payment.jpg',
+        'BanglaDesk-Inventory.jpg',
+        'BanglaDesk-Product.jpg',
+        'BanglaDesk-Learning.jpg',
+        'BanglaDesk-Balances.jpg',
+      ])
+      http
+        .createServer((req: any, res: any) => {
+          const url = (req.url || '/').split('?')[0]
+          res.setHeader('Cache-Control', 'no-store')
+          res.setHeader('X-Content-Type-Options', 'nosniff')
+          res.setHeader('Referrer-Policy', 'no-referrer')
+          if (url === '/' || url === '/index.html') {
+            res.writeHead(302, { Location: '/BanglaDesk.html' })
+            return res.end()
+          }
+          if (url === '/BanglaDesk.html') {
+            res.setHeader(
+              'Content-Security-Policy',
+              "default-src 'none'; style-src 'unsafe-inline'; script-src " +
+                hashes +
+                "; script-src-attr 'none'; object-src 'none'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'",
+            )
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+            return res.end(html)
+          }
+          const name = url.slice(1)
+          if (assets.has(name) && fs.existsSync(__dirname + '/' + name)) {
+            res.writeHead(200, { 'Content-Type': 'image/jpeg' })
+            return res.end(fs.readFileSync(__dirname + '/' + name))
+          }
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+          res.end('Not found')
+        })
+        .listen(port, '0.0.0.0', () => {
+          console.log('BanglaDesk preview http://0.0.0.0:' + port + '/BanglaDesk.html')
+        })
+    }
   }
 }
